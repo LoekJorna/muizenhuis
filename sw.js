@@ -1,5 +1,5 @@
 // Houdt de app offline beschikbaar. VERSIE wordt bij elke build ingevuld.
-const CACHE = 'muizenhuis-34284cb8f9', BESTANDEN = ['./', 'manifest.webmanifest', 'icoon-192.png', 'icoon-512.png'];
+const CACHE = 'muizenhuis-33b6c98b15', BESTANDEN = ['./', 'manifest.webmanifest', 'icoon-192.png', 'icoon-512.png'];
 self.addEventListener('install', (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(BESTANDEN)).then(() => self.skipWaiting())));
 self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith('muizenhuis-') && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', (e) => {
